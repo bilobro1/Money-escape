@@ -1,0 +1,367 @@
+from pygame import *
+
+ 
+
+width,height=1400,1000
+
+screen=display.set_mode((width,height))
+
+ 
+
+red=(255,0,0)
+
+grey=(127,127,127)
+
+black=(0,0,0)
+
+green=(0,255,0)
+
+yellow=(255,255,0)
+
+white=(255,255,255)
+
+ 
+
+font.init()
+
+ 
+
+titleFont=font.SysFont("Calibri",80)
+
+mainFont=font.SysFont("Calibri",40)
+
+ 
+
+myClock=time.Clock()
+
+
+TITLE=0
+INSTRUCTIONS=1
+PLAYING=2
+KEYBINDS=3
+
+
+ 
+
+state=TITLE
+
+ 
+
+playerRect=Rect(70,70,25,25)
+
+playerSpeed=3
+
+ 
+
+walls=[]
+
+ 
+
+walls.append(Rect(50,50,1300,6))
+
+walls.append(Rect(50,944,1300,6))
+
+walls.append(Rect(50,50,6,900))
+walls.append(Rect(1344,50,6,900))
+
+
+walls.append(Rect(200,50,6,150))
+
+walls.append(Rect(200,200,200,6))
+
+ 
+
+walls.append(Rect(400,100,6,200))
+
+walls.append(Rect(300,300,200,6))
+
+ 
+
+walls.append(Rect(500,50,6,150))
+
+walls.append(Rect(500,200,200,6))
+
+ 
+
+walls.append(Rect(700,50,6,250))
+
+walls.append(Rect(650,300,200,6))
+
+ 
+
+walls.append(Rect(850,50,6,150))
+
+walls.append(Rect(850,200,200,6))
+
+ 
+
+walls.append(Rect(1050,50,6,250))
+
+walls.append(Rect(950,300,200,6))
+
+ 
+
+walls.append(Rect(200,400,6,200))
+
+walls.append(Rect(200,600,200,6))
+
+ 
+
+walls.append(Rect(400,450,6,200))
+
+walls.append(Rect(300,650,200,6))
+
+ 
+
+walls.append(Rect(600,350,6,300))
+
+walls.append(Rect(600,650,200,6))
+
+ 
+
+walls.append(Rect(800,400,6,300))
+
+walls.append(Rect(750,700,200,6))
+
+ 
+
+walls.append(Rect(1000,350,6,300))
+
+walls.append(Rect(950,650,200,6))
+
+ 
+
+walls.append(Rect(200,800,6,150))
+
+walls.append(Rect(200,800,200,6))
+
+ 
+
+walls.append(Rect(400,750,6,150))
+
+walls.append(Rect(300,900,200,6))
+
+ 
+
+walls.append(Rect(600,800,6,150))
+
+walls.append(Rect(600,800,200,6))
+
+ 
+
+walls.append(Rect(800,750,6,150))
+
+walls.append(Rect(750,900,200,6))
+
+ 
+
+walls.append(Rect(1000,800,6,150))
+
+walls.append(Rect(950,800,200,6))
+
+ 
+
+ 
+
+def drawText(fnt,col,txt,x,y):
+
+    txtPic=fnt.render(txt,True,col)
+
+    screen.blit(txtPic,(x,y))
+
+ 
+
+def drawPlayer():
+
+    draw.rect(screen,green,playerRect)
+
+ 
+
+def drawWalls():
+
+    for wall in walls:
+
+        draw.rect(screen,grey,wall)
+
+ 
+
+def movePlayer():
+
+ 
+
+    keys=key.get_pressed()
+
+ 
+
+    oldX=playerRect.x
+
+    oldY=playerRect.y
+
+ 
+
+    if keys[K_w]:
+
+        playerRect.y=playerRect.y-playerSpeed
+
+ 
+
+    if keys[K_s]:
+
+        playerRect.y=playerRect.y+playerSpeed
+
+ 
+
+    if keys[K_a]:
+
+        playerRect.x=playerRect.x-playerSpeed
+
+ 
+
+    if keys[K_d]:
+
+        playerRect.x=playerRect.x+playerSpeed
+
+ 
+
+    for wall in walls:
+
+        if playerRect.colliderect(wall):
+
+            playerRect.x=oldX
+
+            playerRect.y=oldY
+
+ 
+
+ 
+
+running=True
+
+ 
+
+while running:
+
+ 
+
+    for evt in event.get():
+
+ 
+
+        if evt.type==QUIT:
+
+            running=False
+
+ 
+
+        if evt.type==KEYDOWN:
+
+ 
+
+            if state==TITLE:
+
+                if evt.key==K_i:
+
+                    state=INSTRUCTIONS
+
+                if evt.key==K_p:
+
+                    state=PLAYING
+
+ 
+
+            elif state==INSTRUCTIONS:
+
+                if evt.key==K_b:
+
+                    state=TITLE
+
+            if evt.key==K_k:
+
+                    state=KEYBINDS
+            if evt.key==K_b:
+
+                    state=TITLE
+
+
+       
+           
+
+ 
+
+    screen.fill(black)
+
+ 
+
+    if state==TITLE:
+
+ 
+
+        drawText(titleFont,white,"Money Escape",450,180)
+        drawText(mainFont,white,"Press P to Play",560,400)
+        drawText(mainFont,white,"Press I for Instructions",500,570)
+        drawText(mainFont,white,"press K for keybinds",500,740)
+ 
+
+    elif state==INSTRUCTIONS:
+
+ 
+
+        drawText(titleFont,white,"Instructions",450,150)
+ 
+
+        drawText(mainFont,white,"Navigate the maze",480,390)
+
+        drawText(mainFont,white,"Reach the exit",550,460)
+
+        drawText(mainFont,white,"Avoid guards at all costs!",500,530)
+
+        drawText(mainFont,white,"Make it to the end",520,600)
+
+        drawText(mainFont,white,"Press B to go back",480,800)
+
+
+
+    if state==KEYBINDS:
+
+ 
+
+        drawText(titleFont,white,"KEYBINDS",530,150)
+        drawText(mainFont,white,"W to move backwards",540,300)
+        drawText(mainFont,white,"S to move backwards",540,400)
+        drawText(mainFont,white,"A to move left",580,500)
+        drawText(mainFont,white,"D to move right",580,600)
+        drawText(mainFont,white,"Press B to return to menu",500,700)
+ 
+
+    elif state==PLAYING:
+
+ 
+
+        movePlayer()
+
+        drawWalls()
+
+        drawPlayer()
+
+ 
+
+        exitRect=Rect(1200,850,100,100)
+
+        draw.rect(screen,yellow,exitRect,2)
+
+ 
+
+        if playerRect.colliderect(exitRect):
+
+            drawText(titleFont,green,"YOU WIN!",520,450)
+       
+
+ 
+
+    myClock.tick(60)
+
+    display.flip()
+
+ 
+
+quit()
